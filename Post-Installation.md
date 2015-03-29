@@ -15,9 +15,9 @@ cd /PRECISION-M3800-OSX
 ./DELLM3800.sh --patch-dsdt
 ./DELLM3800.sh --compile-dsdt
 
-Install clover with UEFI, bluemac, OSXAptioFix2, RC scripts on target volume and the preference pane selected.
-Delete VBoxHFS and replace it with the HFSPlus driver from your USB installer, and then copy the patched tables to your EFI:
+Install clover with UEFI, bluemac, OSXAptioFix2, RC scripts to target volume and the preference pane selected. Replace the 'CLOVER' folder in your EFI with the one located in the git clone, and then copy the patched tables from the 'compiled' folder to the 'patched' folder in the Clover EFI directory:
 
+sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/
 sudo cp ~/PRECISION-M3800-OSX/DSDT/compiled/*.aml /Volumes/EFI/EFI/CLOVER/ACPI/patched/
 
 Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:
