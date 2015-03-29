@@ -1,6 +1,6 @@
 While at the Clover boot menu, press F4 to dump your ACPI tables. Prepare a USB drive with a recent clover installation package and command line tools for 10.10. Boot into OSX, install the command line tools and then open terminal:
 
-**Mount your EFI partition, and copy your ACPI tables to a clone of my repository:**
+Mount your EFI partition, and copy your ACPI tables to a clone of my repository:
 sudo mkdir /Volumes/EFI
 sudo mount -t msdos /dev/disk0s1 /Volumes/EFI
 git clone http://www.github.com/AustinSMU/PRECISION-M3800-OSX
@@ -8,7 +8,7 @@ sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-3800-OSX/DSDT/r
 sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/
 sudo umount /dev/disk0s1
 
-**Patch your DSDT/SSDT's**
+Patch your DSDT/SSDT's
 cd /PRECISION-M3800-OSX
 ./DELLM3800.sh --update
 ./DELLM3800.sh --decompile-dsdt
