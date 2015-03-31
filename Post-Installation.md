@@ -14,14 +14,14 @@ Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
 ``sudo umount /dev/disk0s1``  
 
-The following command will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
+The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
 ``cd /PRECISION-M3800-OSX``  
 ``./DELLM3800.sh --update``  
 ``./DELLM3800.sh --decompile-dsdt``  
 ``./DELLM3800.sh --patch-dsdt``  
 ``./DELLM3800.sh --compile-dsdt``  
 
-Install clover with following options:  
+Install clover with the following options:  
 * Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
 * Theme: Bluemac   
 * drivers64UEFI: OSXAptioFix2   
@@ -31,8 +31,9 @@ Install clover with following options:
 
 Replace the CLOVER folder in your EFI with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/CLOVER/ACPI/patched folder on your EFI:
 
+``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
 ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
-``sudo cp ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched/``  
+``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
 
 Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
 ``./DELLM3800.sh --patch-iokit``    
