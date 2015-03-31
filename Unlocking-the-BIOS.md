@@ -1,4 +1,4 @@
-1. Make sure you are currently running the most current Dell M3800 [A07 Bios])http://downloads.del...1/M3800-A07.exe).  
+1. Make sure you are currently running the most current Dell M3800 [A07 Bios](http://downloads.del...1/M3800-A07.exe).  
 
 2. You'll also need following tools:
 
