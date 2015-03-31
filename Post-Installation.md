@@ -1,29 +1,48 @@
-While at the Clover boot menu, press F4 to dump your ACPI tables. Prepare a USB drive with a recent clover installation package and command line tools for 10.10. Boot into OSX, install the command line tools and then open terminal:
+First a bit of housekeeping...
 
-Mount your EFI partition, and copy your ACPI tables to a clone of my repository:
-sudo mkdir /Volumes/EFI
-sudo mount -t msdos /dev/disk0s1 /Volumes/EFI
-git clone http://www.github.com/AustinSMU/PRECISION-M3800-OSX
-sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-3800-OSX/DSDT/raw/
-sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/
-sudo umount /dev/disk0s1
+Prepare a USB drive with [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download), [command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required), and the [driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for your USB-to-Ethernet adapter. If you don't have the ability to share an Ethernet connection from another device or tether your mobile device via USB, you will additionally need to copy a clone of my repository and run the update command (see below).
+ 
+You will have to use your installation USB for the first boot into OSX after installation. Before selecting your newly created OSX volume at the Clover Boot Menu, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder. Install the command line tools and driver for the adapter. Connect the adapter and provide an Ethernet connection from another device, or tether your mobile device to provide an internet connection to the M3800. Note: If you have the model with Intel Wireless-AC 7260, you will need to replace it if you want to utilize internal, vs. USB, wireless. To my knowledge, Broadcom 94352Z is the only m.2/ngff card that is supported in OSX thus far. 
 
-Patch your DSDT/SSDT's
-cd /PRECISION-M3800-OSX
-./DELLM3800.sh --update
-./DELLM3800.sh --decompile-dsdt
-./DELLM3800.sh --patch-dsdt
-./DELLM3800.sh --compile-dsdt
+Open Terminal.
 
-Install clover with UEFI, bluemac, OSXAptioFix2, RC scripts to target volume and the preference pane selected. Replace the 'CLOVER' folder in your EFI with the one located in the git clone, and then copy the patched tables from the 'compiled' folder to the 'patched' folder in the Clover EFI directory:
+Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:  
+``sudo mkdir /Volumes/EFI``  
+``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
+``git clone http://www.github.com/AustinSMU/PRECISION-M3800-OSX``  
+``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-3800-OSX/DSDT/raw/``  
+``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
+``sudo umount /dev/disk0s1``  
 
-sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/
-sudo cp ~/PRECISION-M3800-OSX/DSDT/compiled/*.aml /Volumes/EFI/EFI/CLOVER/ACPI/patched/
+The following command will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
+``cd /PRECISION-M3800-OSX``  
+``./DELLM3800.sh --update``  
+``./DELLM3800.sh --decompile-dsdt``  
+``./DELLM3800.sh --patch-dsdt``  
+``./DELLM3800.sh --compile-dsdt``  
 
-Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:
-./DELLM3800.sh --patch-iokit
+Install clover with following options:  
+* Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
+* Theme: Bluemac   
+* drivers64UEFI: OSXAptioFix2   
+* Install RC scripts to target volume  
+* Optional scripts: disable sleep proxy client  
+* Preference Pane  
 
-Create a custom kext for ALC668 and install along with CodecCommander: 
-./DELLM3800.sh --patch-hda
+Replace the CLOVER folder in your EFI with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/CLOVER/ACPI/patched folder on your EFI:
 
-Run Kext Utility from the 'tools' folder inside the repository to rebuild the kext cache and repair disk permissions. 
+``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
+``sudo cp ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched/``  
+
+Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
+``./DELLM3800.sh --patch-iokit``    
+
+Create a custom kext for ALC668 and install along with CodecCommander:     
+``./DELLM3800.sh --patch-hda``      
+
+Run Kext Utility from the tools folder inside the repository to rebuild the kext cache and repair disk permissions. 
+
+If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound, brightness control, and WiFi. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown.
+
+Install [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support.
+Install [DisplayLink](http://www.displaylink.com/support/mac_downloads.php) if you have the USB 3.0 Docking Station.  
