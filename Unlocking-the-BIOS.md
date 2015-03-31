@@ -2,9 +2,9 @@
 
 2. You'll also need following tools:
 
-    [AMI Flash Utility](http://www.ami.com/download-license-agreement/?DownloadFile=AMIBIOS_and_Aptio_AMI_Firmware_Update_Utility.zip).  
-    [UEFITool](https://github.com/L...l_0.20.4_win.7z).  
-    [HexEdit](https://www.box.com/...f5253e1a0d2f943).  
+    [AMI Flash Utility](http://www.ami.com/download-license-agreement/?DownloadFile=AMIBIOS_and_Aptio_AMI_Firmware_Update_Utility.zip)  
+    [UEFITool](https://github.com/LongSoft/UEFITool/releases/download/0.20.4/UEFIExtract_0.4.4_win.7z)  
+    [HexEdit](https://www.box.com/s/6afe2f5253e1a0d2f943)  
 
 3. Use AFUWin64 by navigating to Aptio\afuwin\64\afuwin.zip, and save your current bios to a ROM file.  
 
