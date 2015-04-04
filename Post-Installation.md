@@ -4,7 +4,13 @@ Prepare a USB drive with [Clover](http://sourceforge.net/projects/cloverefiboot/
  
 You will have to use your installation USB for the first boot into OSX after installation. Before selecting your newly created OSX volume at the Clover Boot Menu, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder. Install the command line tools and driver for the adapter. Connect the adapter and provide an Ethernet connection from another device, or tether your mobile device to provide an internet connection to the M3800. Note: If you have the model with Intel Wireless-AC 7260, you will need to replace it if you want to utilize internal, vs. USB, wireless. To my knowledge, Broadcom 94352Z is the only m.2/ngff card that is supported in OSX thus far. 
 
-Open Terminal.
+Open Terminal.  
+
+You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following commands:  
+``diskutil corestorage list``  
+If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Obtain the UUID of the logical volume containing your OSX installation, and enter:  
+``sudo diskutil corestorage revert *logical volume UUID*``  
+Reboot and continue.   
 
 Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:  
 ``sudo mkdir /Volumes/EFI``  
@@ -12,7 +18,7 @@ Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:
 ``git clone http://www.github.com/AustinSMU/PRECISION-M3800-OSX``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-3800-OSX/DSDT/raw/``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-``sudo umount /dev/disk0s1``  
+``sudo umount /dev/disk0s1``    
 
 The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
 ``cd /PRECISION-M3800-OSX``  
