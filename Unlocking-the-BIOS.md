@@ -1,6 +1,6 @@
-1. Make sure you are currently running the most current Dell M3800 [A07 Bios](http://downloads.del...1/M3800-A07.exe).  
+1. Make sure you are currently running the most current Dell M3800 [A07/A08 Bios](http://downloads.del...1/M3800-A07.exe).  
 
-2. You'll also need following tools:
+2. You'll also need the following tools:
 
     [AMI Flash Utility](http://www.ami.com/download-license-agreement/?DownloadFile=AMIBIOS_and_Aptio_AMI_Firmware_Update_Utility.zip)  
     [UEFITool](https://github.com/LongSoft/UEFITool/releases/download/0.20.4/UEFIExtract_0.4.4_win.7z)  
