@@ -8,8 +8,10 @@ Open Terminal.
 
 You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following commands:  
 ``diskutil corestorage list``  
+
 If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Obtain the UUID of the logical volume containing your OSX installation, and enter:  
-``sudo diskutil corestorage revert *logical volume UUID*``  
+``sudo diskutil corestorage revert logical volume UUID``  
+
 Reboot and continue.   
 
 Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:  
