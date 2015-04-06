@@ -34,7 +34,6 @@ Install clover with the following options:
 * Theme: Bluemac   
 * drivers64UEFI: OSXAptioFix2   
 * Install RC scripts to target volume  
-* Optional scripts: disable sleep proxy client  
 * Preference Pane  
 
 Replace the CLOVER folder in your EFI with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/CLOVER/ACPI/patched folder on your EFI:
@@ -46,12 +45,12 @@ Replace the CLOVER folder in your EFI with the one located in your clone of my r
 Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
 ``./DELLM3800.sh --patch-iokit``    
 
-Create a custom kext for ALC668 and install along with CodecCommander:     
+Create a custom kext for ALC668 and install with CodecCommander:     
 ``./DELLM3800.sh --patch-hda``      
 
 Run Kext Utility from the tools folder inside the repository to rebuild the kext cache and repair disk permissions. 
 
-If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound, brightness control, and WiFi. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown.
+If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
 
-Install [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support.
+Install [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
 Install [DisplayLink](http://www.displaylink.com/support/mac_downloads.php) if you have the USB 3.0 Docking Station.  
