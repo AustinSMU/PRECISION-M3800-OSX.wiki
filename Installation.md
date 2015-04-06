@@ -9,3 +9,9 @@
     7. ``cp -a /tmp/install_esd/BaseSystem.dmg /tmp/install_esd/BaseSystem.chunklist /Volumes/install_osx``  
     8. ``hdiutil detach /tmp/install_esd``  
     9. ``rmdir /tmp/install_esd``  
+
+2. Replace the config.plist in the USB's CLOVER directory with the one located in the repository's INSTALLATION directory.  
+
+3. Either set your BIOS to boot from USB, or use F12 to manually select it from the boot menu to reach the Clover menu, and select Install OS X. Without graphics acceleration, it will take upwards of 3-4 minutes to fully boot into the language selection screen of the OSX installer. Be patient.  
+
+4. Use disk utility to format your HDD with a GUID/GPT partition map with one HFS+ partition labeled as you like. Optional: It is at this point that I now reboot the machine back into the OSX installer and select my newly created partition when prompted, rather than exiting disk utility continuing the original installation. I have less issues with OSX converting my HDD to CoreStorage, among other things. Read the next section before rebooting after successful installation.     
