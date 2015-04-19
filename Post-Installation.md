@@ -23,7 +23,7 @@ Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:
 ``sudo umount /dev/disk0s1``    
 
 The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
-``cd /PRECISION-M3800-OSX``  
+``cd ~/PRECISION-M3800-OSX``  
 ``./DELLM3800.sh --update``  
 ``./DELLM3800.sh --decompile-dsdt``  
 ``./DELLM3800.sh --patch-dsdt``  
