@@ -2,7 +2,7 @@
 
     1. ``mkdir /tmp/install_esd``    
     2. ``hdiutil attach "/Applications/Install OS X Yosemite.app/Contents/SharedSupport/InstallESD.dmg" -readonly -mountpoint /tmp/install_esd -nobrowse``    
-    3. ``asr restore -source /tmp/install_esd/BaseSystem.dmg  -target /Volumes/install_osx -erase -format HFS+ -noprompt``  
+    3. ``sudo asr restore -source /tmp/install_esd/BaseSystem.dmg  -target /Volumes/install_osx -erase -format HFS+ -noprompt``  
     4. ``diskutil rename "OS X Base System" install_osx ``  
     5. ``rm /Volumes/install_osx/System/Installation/Packages``  
     6. ``cp -a /tmp/install_esd/Packages /Volumes/install_osx/System/Installation``  
