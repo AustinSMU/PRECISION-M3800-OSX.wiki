@@ -2,7 +2,7 @@
 
 2. You'll also need the following tools:
 
-    [AMI Flash Utility](http://www.ami.com/download-license-agreement/?DownloadFile=AMIBIOS_and_Aptio_AMI_Firmware_Update_Utility.zip)  
+    [AMI Flash Utility](https://dl.dropboxusercontent.com/u/13972199/XPS-9530/Bios/AFUWINx64_GAN.zip)  
     [UEFITool](https://github.com/LongSoft/UEFITool/releases/download/0.20.4/UEFIExtract_0.4.4_win.7z)  
     [HexEdit](https://www.box.com/s/6afe2f5253e1a0d2f943)  
 
