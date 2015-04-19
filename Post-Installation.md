@@ -18,7 +18,7 @@ Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:
 ``sudo mkdir /Volumes/EFI``  
 ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
 ``git clone http://www.github.com/AustinSMU/PRECISION-M3800-OSX``  
-``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-3800-OSX/DSDT/raw/``  
+``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
 ``sudo umount /dev/disk0s1``    
 
