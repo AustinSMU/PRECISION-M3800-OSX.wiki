@@ -42,6 +42,8 @@ Replace the CLOVER folder in your EFI with the one located in your clone of my r
 ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
 ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
 
+*Note* If your system does not boot to Desktop with this configuration, replace the contents of the CLOVER folder on your EFI System Partition with the contents of CLOVER-ALT.
+
 Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
 ``./DELLM3800.sh --patch-iokit``    
 
