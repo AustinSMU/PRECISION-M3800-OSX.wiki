@@ -36,6 +36,8 @@ Install clover with the following options:
 * Install RC scripts to target volume  
 * Preference Pane  
 
+**Optional**: I have included a set of pre-patched DSDT/SSDT's in the CLOVER\ACPI\patched folder if you would like to test them before generating your own. I hand-patched these using pristine tables from a Linux boot. You will need to rename the appropriate SSDT-pr-i7-47X2HQ.aml for your processor to SSDT-pr.aml, and delete the other. You should theoretically be able to reboot into a fully graphics-accelerated desktop after dragging the CLOVER folder to your EFI System Partition folder, patching IOKit/HDA (see below) and running KextUtility.   
+
 Replace the CLOVER folder in your EFI with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/CLOVER/ACPI/patched folder on your EFI:
 
 ``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
