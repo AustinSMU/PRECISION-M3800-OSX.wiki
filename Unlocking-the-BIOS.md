@@ -3,7 +3,7 @@
 2. You'll also need the following tools:
 
     [AMI Flash Utility](https://dl.dropboxusercontent.com/u/13972199/XPS-9530/Bios/AFUWINx64_GAN.zip)  
-    [UEFITool](https://github.com/LongSoft/UEFITool/releases/download/0.20.4/UEFITool_0.20.4_win.7z)  
+    [UEFITool](https://github.com/LongSoft/UEFITool/releases/download/0.21.0/UEFITool_0.21.0.1_win.zip)  
     [HexEdit](https://www.box.com/s/6afe2f5253e1a0d2f943)  
 
 3. Use AFUWin64 by navigating to Aptio\afuwin\64\afuwin.zip, and save your current bios to a ROM file.  
