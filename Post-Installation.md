@@ -14,13 +14,13 @@ If you receive any output indicating logical volume group, family, etc. - you mu
 
 Reboot and continue.   
 
-Mount your EFI partition, and copy your ACPI tables to the DSDT/raw folder:  
-``sudo mkdir /Volumes/EFI``  
-``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
-``git clone http://www.github.com/AustinSMU/PRECISION-M3800-OSX``  
+Copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder:      
+``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX``
+``diskutil list`` to find the name of your installation USB (e.g., /dev/disk1s1)
+``diskutil mount /dev/disk1s1``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-``sudo umount /dev/disk0s1``    
+``sudo umount /dev/disk1s1``    
 
 The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
 ``cd ~/PRECISION-M3800-OSX``  
