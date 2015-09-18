@@ -38,7 +38,7 @@ Install clover with the following options:
 * Install RC scripts to target volume  
 * Preference Pane  
 
-Mount the hidden EFI partition of your HDD (NOT the installation USB) with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/EFI/CLOVER/ACPI/patched folder*:
+Mount the hidden EFI partition of your HDD (NOT the installation USB), replace the CLOVER folder on it with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/EFI/CLOVER/ACPI/patched folder*:
 
 * ``sudo mkdir /Volumes/EFI``  
 * ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
@@ -46,7 +46,7 @@ Mount the hidden EFI partition of your HDD (NOT the installation USB) with the o
 * ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
 * ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
 
-*Note: If you are having graphics issues, such as non-full acceleration or non-QE/CI, try using the CLOVER-ALT folder. Make sure to rename it to "CLOVER" once you've moved it to your EFI. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1 without the FakePCIID kexts.
+*Note: If you are having graphics issues, such as non-full acceleration (IntelHDGraphics5000/IntelFramebufferAzul kexts not loaded) or non-QE/CI (switching System Prefrences -> Accessibility -> Display -> Reduce Transparency does not cause a noticeable visual change in your menu bars), try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1. You will also need to remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.  
 
 Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
 * ``./DELLM3800.sh --patch-iokit``    
