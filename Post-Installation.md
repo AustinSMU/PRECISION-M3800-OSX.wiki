@@ -19,7 +19,7 @@ If you receive any output indicating logical volume group, family, etc. - you mu
 * ``sudo diskutil corestorage revert <logicalvolumeUUID>``  
 * Reboot and continue.   
 
-The following commands will mount the "EFI" partition of your installation USB, copy your ACPI tables (F4 Clover dump) to the DSDT/raw folder, decompile/patch/recompile them (with SSDT-rmne for null Ethernet injection, and SSDT-pr for power management based on which i7-47x2 processor you have), patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
+The following commands will mount the "EFI" partition of your installation USB, copy your ACPI tables (F4 Clover dump) to the DSDT/raw folder, decompile/patch/recompile them (with SSDT-rmne for null ethernet injection, and SSDT-pr for power management based on which i7-47x2 processor you have), patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
 * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
 * ``diskutil list``* (to find the name of your installation USB e.g., /dev/disk1s1)  
 * ``diskutil mount /dev/disk1s1``*  
