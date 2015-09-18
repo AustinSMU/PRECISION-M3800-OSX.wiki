@@ -1,3 +1,5 @@
+# Preparation
+
 First, a bit of preparation before rebooting after the installation:
 
 * Copy [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download), [command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required), and the [driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for your USB-to-Ethernet adapter to a USB drive.  
