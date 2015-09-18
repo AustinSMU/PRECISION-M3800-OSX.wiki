@@ -1,12 +1,15 @@
-First a bit of housekeeping...
+First, a bit of preparation before rebooting after the installation:
 
-Prepare a USB drive with [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download), [command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required), and the [driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for your USB-to-Ethernet adapter. If you don't have the ability to share an Ethernet connection from another device or tether your mobile device via USB, you will additionally need to copy a clone of my repository after running the update shell command (see below).
+* Copy [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download), [command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required), and the [driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for your USB-to-Ethernet adapter to a USB drive.  
+* If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to copy a clone of my repository after running the update shell command to initialize the external git submodules (see below).  
+* M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
+
+After rebooting from the installation...  
  
-* You will have to use your installation USB for the first boot into OSX after installation.  
+* You will have to use your installation USB for the first boot into OSX.  
 * While at the Clover Boot Menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
-* Install the command line tools and driver for the adapter. Connect the adapter and provide an Ethernet connection from another device, or tether your mobile device to provide an internet connection to the M3800*.
-
-*Note: If you have the model with Intel Wireless-AC 7260, you will need to replace it if you want to utilize internal, vs. USB, wireless. To my knowledge, Broadcom 94352Z is the only m.2/ngff card that is supported in OSX thus far. 
+* Install the command line tools and driver for the ethernet adapter.  
+* Provide 
 
 Open Terminal.  
 
