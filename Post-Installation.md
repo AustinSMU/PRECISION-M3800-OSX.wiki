@@ -1,4 +1,4 @@
-### Preparation
+#### Preparation
 
 First, a bit of preparation before rebooting after the installation:
 
