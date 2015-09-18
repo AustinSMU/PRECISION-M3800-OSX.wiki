@@ -7,11 +7,10 @@ First, a bit of preparation before rebooting after the installation:
 After rebooting from the installation...  
  
 * You will have to use your installation USB for the first boot into OSX.  
-* While at the Clover Boot Menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
+* While at the Clover boot menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
 * Install the command line tools and driver for the ethernet adapter.  
-* Provide 
-
-Open Terminal.  
+* Provide internet connectivity.  
+* Open Terminal.  
 
 You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following command:  
 * ``diskutil corestorage list``  
@@ -21,22 +20,23 @@ If you receive any output indicating logical volume group, family, etc. - you mu
 
 Reboot and continue.   
 
-Copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder:      
+The following commands will copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder, decompile/patch/recompile them, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor to create SSDT-pr for power management, patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install custom audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
 * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
 * ``diskutil list``* (to find the name of your installation USB e.g., /dev/disk1s1)  
 * ``diskutil mount /dev/disk1s1``*  
 * ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
 * ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-* ``sudo umount /dev/disk1s1`` 
-
-*Note: These steps can be ignored if your USB ``EFI`` partition containing your tables from the F4 Clover dump is already mounted.     
-
-The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
+* ``sudo umount /dev/disk1s1``    
 * ``cd ~/PRECISION-M3800-OSX``  
 * ``./DELLM3800.sh --update``  
 * ``./DELLM3800.sh --decompile-dsdt``  
 * ``./DELLM3800.sh --patch-dsdt``  
 * ``./DELLM3800.sh --compile-dsdt``  
+* ``./DELLM3800.sh --patch-iokit``         
+* ``./DELLM3800.sh --patch-hda``      
+* ``open ./tools/Kext\ Utility.app``  
+
+*Note: These steps can be ignored if your USB ``EFI`` partition containing your tables from the F4 Clover dump is already mounted.  
 
 Install clover with the following options:  
 * Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
@@ -53,16 +53,7 @@ Mount the hidden EFI partition of your HDD (NOT the installation USB), replace t
 * ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
 * ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
 
-*Note: If you are having graphics issues, such as non-full acceleration (IntelHDGraphics5000/IntelFramebufferAzul kexts not loaded) or non-QE/CI (switching System Prefrences -> Accessibility -> Display -> Reduce Transparency does not cause a noticeable visual change in your menu bars), try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1. You will also need to remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.  
-
-Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
-* ``./DELLM3800.sh --patch-iokit``    
-
-Create a custom kext for ALC668 and install with CodecCommander:     
-* ``./DELLM3800.sh --patch-hda``      
-
-Run Kext Utility from the tools folder inside the repository to rebuild the kext cache and repair disk permissions.  
-* ``open ./tools/Kext\ Utility.app`` 
+*Note: If you are having graphics issues, such as non-full acceleration (IntelHDGraphics5000/IntelFramebufferAzul kexts not loaded) or non-QE/CI (switching System Prefrences -> Accessibility -> Display -> Reduce Transparency does not cause a noticeable visual change in your menu bars), try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1. You will also need to remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.   
 
 Remove/eject/unmount any available drives, including USB.
 
