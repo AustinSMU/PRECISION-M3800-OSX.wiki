@@ -6,7 +6,7 @@ You will have to use your installation USB for the first boot into OSX after ins
 
 Open Terminal.  
 
-You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following commands:  
+You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following command:  
 ``diskutil corestorage list``  
 
 If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Obtain the UUID of the logical volume containing your OSX installation, and enter:  
@@ -16,11 +16,13 @@ Reboot and continue.
 
 Copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder:      
 ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
-``diskutil list`` to find the name of your installation USB (e.g., /dev/disk1s1)  
-``diskutil mount /dev/disk1s1``  
+``diskutil list`` (to find the name of your installation USB e.g., /dev/disk1s1)*  
+``diskutil mount /dev/disk1s1``*  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-``sudo umount /dev/disk1s1``    
+``sudo umount /dev/disk1s1`` 
+
+*Note: These steps can be ignored if your USB ``EFI`` partition containing your tables from the F4 Clover dump is already mounted.     
 
 The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
 ``cd ~/PRECISION-M3800-OSX``  
