@@ -55,6 +55,8 @@ Create a custom kext for ALC668 and install with CodecCommander:
 Run Kext Utility from the tools folder inside the repository to rebuild the kext cache and repair disk permissions.  
 ``open ./tools/Kext\ Utility.app`` 
 
+Remove/eject/unmount any available drives, including USB.
+
 If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
 
 Install [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
