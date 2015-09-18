@@ -7,29 +7,29 @@ You will have to use your installation USB for the first boot into OSX after ins
 Open Terminal.  
 
 You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following command:  
-``diskutil corestorage list``  
+* ``diskutil corestorage list``  
 
 If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Obtain the UUID of the logical volume containing your OSX installation, and enter:  
-``sudo diskutil corestorage revert <logicalvolumeUUID>``  
+* ``sudo diskutil corestorage revert <logicalvolumeUUID>``  
 
 Reboot and continue.   
 
 Copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder:      
-``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
-``diskutil list`` (to find the name of your installation USB e.g., /dev/disk1s1)*  
-``diskutil mount /dev/disk1s1``*  
-``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
-``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-``sudo umount /dev/disk1s1`` 
+* ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
+* ``diskutil list``* (to find the name of your installation USB e.g., /dev/disk1s1)  
+* ``diskutil mount /dev/disk1s1``*  
+* ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
+* ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
+* ``sudo umount /dev/disk1s1`` 
 
 *Note: These steps can be ignored if your USB ``EFI`` partition containing your tables from the F4 Clover dump is already mounted.     
 
 The following commands will decompile, patch and compile your ACPI tables, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor, and create SSDT-pr for power management:  
-``cd ~/PRECISION-M3800-OSX``  
-``./DELLM3800.sh --update``  
-``./DELLM3800.sh --decompile-dsdt``  
-``./DELLM3800.sh --patch-dsdt``  
-``./DELLM3800.sh --compile-dsdt``  
+* ``cd ~/PRECISION-M3800-OSX``  
+* ``./DELLM3800.sh --update``  
+* ``./DELLM3800.sh --decompile-dsdt``  
+* ``./DELLM3800.sh --patch-dsdt``  
+* ``./DELLM3800.sh --compile-dsdt``  
 
 Install clover with the following options:  
 * Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
@@ -38,24 +38,24 @@ Install clover with the following options:
 * Install RC scripts to target volume  
 * Preference Pane  
 
-Replace the CLOVER folder in your EFI with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/CLOVER/ACPI/patched folder on your EFI*:
+Mount the hidden EFI partition of your HDD (NOT the installation USB) with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/EFI/CLOVER/ACPI/patched folder*:
 
-``sudo mkdir /Volumes/EFI``  
-``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
-``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
-``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
-``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
+* ``sudo mkdir /Volumes/EFI``  
+* ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
+* ``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
+* ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
+* ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
 
 *Note: If you are having graphics issues, such as non-full acceleration or non-QE/CI, try using the CLOVER-ALT folder. Make sure to rename it to "CLOVER" once you've moved it to your EFI. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1 without the FakePCIID kexts.
 
 Patch IOKit to unlock the pixel clock, thus allowing full resolution of the QHD+ display:    
-``./DELLM3800.sh --patch-iokit``    
+* ``./DELLM3800.sh --patch-iokit``    
 
 Create a custom kext for ALC668 and install with CodecCommander:     
-``./DELLM3800.sh --patch-hda``      
+* ``./DELLM3800.sh --patch-hda``      
 
 Run Kext Utility from the tools folder inside the repository to rebuild the kext cache and repair disk permissions.  
-``open ./tools/Kext\ Utility.app`` 
+* ``open ./tools/Kext\ Utility.app`` 
 
 Remove/eject/unmount any available drives, including USB.
 
