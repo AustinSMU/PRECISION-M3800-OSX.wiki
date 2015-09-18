@@ -1,4 +1,4 @@
-1. Make sure you are currently running the most current A07/A08 Bios.  
+1. Make sure you are currently running the most current A07/A08/A09 Bios.  
 
 2. You'll also need the following tools:
 
