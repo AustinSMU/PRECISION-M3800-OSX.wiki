@@ -15,8 +15,8 @@ If you receive any output indicating logical volume group, family, etc. - you mu
 Reboot and continue.   
 
 Copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder:      
-``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX``
-``diskutil list`` to find the name of your installation USB (e.g., /dev/disk1s1)
+``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX``  
+``diskutil list`` to find the name of your installation USB (e.g., /dev/disk1s1)  
 ``diskutil mount /dev/disk1s1``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
 ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
