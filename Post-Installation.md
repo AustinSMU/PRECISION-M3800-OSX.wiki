@@ -4,7 +4,7 @@ First, a bit of preparation before rebooting after the installation:
 * If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to copy a clone of my repository after running the update shell command to initialize the external git submodules (see below).  
 * M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
 
-After rebooting from the installation...  
+After rebooting from the installation:  
  
 * You will have to use your installation USB for the first boot into OSX.  
 * While at the Clover boot menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
@@ -12,15 +12,14 @@ After rebooting from the installation...
 * Provide internet connectivity.  
 * Open Terminal.  
 
-You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation. You can determine this by entering the following command:  
+You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation:  
 * ``diskutil corestorage list``  
 
-If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Obtain the UUID of the logical volume containing your OSX installation, and enter:  
+If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Use the UUID of the logical volume (if applicable) containing your OSX installation:  
 * ``sudo diskutil corestorage revert <logicalvolumeUUID>``  
+* Reboot and continue.   
 
-Reboot and continue.   
-
-The following commands will copy your ACPI tables (F4 Clover dump) from your installation USB to the DSDT/raw folder, decompile/patch/recompile them, create SSDT-rmne for null Ethernet injection, detect whether you have the i7-4702/4712 processor to create SSDT-pr for power management, patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install custom audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
+The following commands will mount the "EFI" partition of your installation USB, copy your ACPI tables (F4 Clover dump) to the DSDT/raw folder, decompile/patch/recompile them (with SSDT-rmne for null Ethernet injection, and SSDT-pr for power management based on which i7-47x2 processor you have), patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
 * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
 * ``diskutil list``* (to find the name of your installation USB e.g., /dev/disk1s1)  
 * ``diskutil mount /dev/disk1s1``*  
@@ -36,7 +35,7 @@ The following commands will copy your ACPI tables (F4 Clover dump) from your ins
 * ``./DELLM3800.sh --patch-hda``      
 * ``open ./tools/Kext\ Utility.app``  
 
-*Note: These steps can be ignored if your USB ``EFI`` partition containing your tables from the F4 Clover dump is already mounted.  
+*Note: These steps can be ignored if your USB "EFI" partition containing your tables from the F4 Clover dump is already mounted.  
 
 Install clover with the following options:  
 * Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
@@ -45,15 +44,14 @@ Install clover with the following options:
 * Install RC scripts to target volume  
 * Preference Pane  
 
-Mount the hidden EFI partition of your HDD (NOT the installation USB), replace the CLOVER folder on it with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/EFI/CLOVER/ACPI/patched folder*:
-
+Now, you need to mount the hidden EFI partition of your HDD (NOT the installation USB), replace the "CLOVER" folder on it with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/EFI/CLOVER/ACPI/patched folder*:
 * ``sudo mkdir /Volumes/EFI``  
 * ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
 * ``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
 * ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
 * ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
 
-*Note: If you are having graphics issues, such as non-full acceleration (IntelHDGraphics5000/IntelFramebufferAzul kexts not loaded) or non-QE/CI (switching System Prefrences -> Accessibility -> Display -> Reduce Transparency does not cause a noticeable visual change in your menu bars), try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1. You will also need to remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.   
+*Note: If you are having graphics issues, such as non-full acceleration (IntelHDGraphics5000/IntelFramebufferAzul kexts not loaded) or non-QE/CI (switching System Preferences -> Accessibility -> Display -> Reduce Transparency does not cause a noticeable visual change in your menu bars), try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1. You will also need to remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.   
 
 Remove/eject/unmount any available drives, including USB.
 
