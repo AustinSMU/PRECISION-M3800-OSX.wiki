@@ -38,6 +38,8 @@ Install clover with the following options:
 
 Replace the CLOVER folder in your EFI with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/CLOVER/ACPI/patched folder on your EFI*:
 
+``sudo mkdir /Volumes/EFI``  
+``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
 ``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
 ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
 ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
