@@ -1,4 +1,6 @@
-1. Create an installation media manually:  
+#### Manually Create An Installation Media
+
+1. Format USB Stick & Install Clover:  
     
     1. Format an 8GB USB 2.0 stick with an MBR partition map.
     2. Create a 200MB FAT32 partition labeled "EFI".
@@ -20,6 +22,8 @@
     9. ``rmdir /tmp/install_esd``  
 
 3. Replace the config.plist in the USB's CLOVER directory with the one located in the repository's INSTALLATION directory.  
+
+#### Boot From USB & Format Target Disk
 
 4. Either set your BIOS to boot from USB, or use F12 to manually select it from the boot menu to reach the Clover boot menu, and select "Install OS X". Without graphics acceleration, it will take upwards of 3-4 minutes to fully boot into the language selection screen of the OSX installer. Be patient.  
 
