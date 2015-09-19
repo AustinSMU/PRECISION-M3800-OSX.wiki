@@ -69,7 +69,7 @@ Select the following options when prompted:
 
 *Note: These steps can be ignored if the hidden EFI partition on the target disk is still mounted from the Clover installation.
 
-##### Graphics Troubleshooting  
+#### Graphics Troubleshooting  
 * Using KextWizard, determine if IntelHDGraphics5000.kext and IntelFramebufferAzul.kext are loaded after you boot to desktop. If both of these kexts are not loaded at boot, you do not have full graphics acceleration.
 * Toggle System Preferences -> Accessibility -> Display -> Reduce Transparency. If it does not cause a noticeable change in the menu bars, QE/CI is not enabled. 
 * Try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to the HDD/USB EFI partition. Some hardware setups have trouble with the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1.
@@ -77,6 +77,6 @@ Select the following options when prompted:
 
 If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
 
-##### Touchscreen & Docking Station
+#### Touchscreen & Docking Station
 * [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
 * [DisplayLink](http://www.displaylink.com/support/mac_downloads.php) if you have the USB 3.0 Docking Station.  
