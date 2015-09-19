@@ -18,7 +18,7 @@ M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW15
   
 ##### Dump ACPI Tables
 * Use the installation USB to boot for the first time after installation completes.
-* While at the Clover boot menu, before selecting the newly created OSX volume, press F4 to dump the ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the installation.  
+* While at the Clover boot menu, before selecting the newly created OSX volume, press F4 to dump the ACPI tables to the "origin" folder on the EFI partition of the installation USB.  
     
 ##### Apple CoreStorage
 * Open Terminal once you reach the desktop.
@@ -26,31 +26,32 @@ M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW15
 * ``sudo diskutil corestorage revert <logicalvolumeUUID>`` to revert the logical volume containing the OSX installation back to its original format (if applicable, as indicated by any output from the previous command containing "logical group/family/volume/etc.").  
 * Reboot and continue.
    
-##### Copy Dumped ACPI Tables   
-* ``diskutil list`` to find the name of the installation USB (e.g., /dev/disk1s1).*  
-* ``diskutil mount /dev/disk1s1`` to mount the "EFI" partition of the installation USB.*  
-* ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
-* ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-* ``sudo umount /dev/disk1s1`` to unmount the "EFI" partition of the installation USB.  
- 
-*Note: These steps can be ignored if the USB "EFI" partition containing the tables from the F4 Clover dump is already mounted.
-
-##### Patch ACPI Tables & System Files     
+##### Copy Dumped ACPI Tables
 * Install the command line tools and driver for the ethernet adapter.  
 * Provide internet connectivity.
-* Open Terminal.
-* ``cd ~/`` to navigate to the home folder.
+* Open Terminal.   
 * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git`` or copy the repository from the USB you prepared if you don't have an internet connection.
+* ``diskutil list`` to find the name of the installation USB (e.g., /dev/disk1s1).*  
+* ``diskutil mount /dev/disk1s1`` to mount the EFI partition of the installation USB.*
+* ``cd ~/`` to navigate to the home folder where the git clone was created.  
+* ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/`` to copy the DSDT.  
+* ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/`` to copy SSDT 0-15.  
+* ``sudo umount /dev/disk1s1`` to unmount the EFI partition of the installation USB.  
+ 
+*Note: These steps can be ignored if the EFI partition on the installation USB containing the tables from the F4 Clover dump is already mounted.
+
+##### Patch ACPI Tables & System Files     
+* Open Terminal.
 * ``cd ~/PRECISION-M3800-OSX`` to navigate to the repository directory.  
 * ``./DELLM3800.sh --update`` to update the repository files and initialize the external git submodules.  
 * ``./DELLM3800.sh --decompile-dsdt`` to decompile the ACPI tables to the "raw" folder.  
 * ``./DELLM3800.sh --patch-dsdt`` to patch the ACPI tables to the "decompiled" folder.  
 * ``./DELLM3800.sh --compile-dsdt`` to recompile the ACPI tables to the "compiled" folder, along with SSDT-rmne for null ethernet injection and SSDT-pr for power management (based on which i7-47x2 processor you have).  
-* ``./DELLM3800.sh --patch-iokit`` to unlock the pixel clock for full resolution of the QHD+ dislpay.         
+* ``./DELLM3800.sh --patch-iokit`` to unlock the pixel clock for full resolution of the QHD+ display.         
 * ``./DELLM3800.sh --patch-hda`` to create a custom ALC668 audio kext and install with CodecCommander.        
 * ``open ./tools/Kext\ Utility.app`` to rebuild the kext cache and repair disk permissions.   
   
-##### Install Clover To Hidden Target Disk "EFI" Partition
+##### Install Clover To Target Disk
 Select the following options when prompted:  
 * Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
 * Theme: Bluemac   
@@ -61,7 +62,7 @@ Select the following options when prompted:
 ##### Replace Clover Files & Copy Patched ACPI Tables
 * ``sudo mkdir /Volumes/EFI`` to create a temporary mount point for the EFI.*   
 * ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI`` to mount the EFI.*  
-* ``sudo rm -R /Volumes/EFI/EFI/CLOVER`` to delete the existing Clover directory that was just installed.  
+* ``sudo rm -R /Volumes/EFI/EFI/CLOVER`` to delete the existing Clover directory that was just created during installation.  
 * ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/`` to copy the necessary Clover files from the repository to the EFI.   
 * ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched`` to copy the patched ACPI tables from the "compiled" repository folder to the "patched" Clover folder on the EFI.
 * Remove/eject/unmount any available drives, including USB.    
