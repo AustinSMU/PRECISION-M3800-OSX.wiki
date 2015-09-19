@@ -9,7 +9,10 @@ First, a bit of preparation before rebooting after the installation:
     * ``cd ~/Documents``  
     * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
   
-*Note: If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to run the update shell command to initialize the external git submodules (see below). Also, M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
+*Note: If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to run the update shell command to initialize the external git submodules (see below). 
+
+##### WiFi
+M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
 
 #### After rebooting from the installation:   
   
