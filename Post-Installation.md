@@ -64,7 +64,7 @@ Select the following options when prompted:
 * ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI`` to mount the EFI.*  
 * ``sudo rm -R /Volumes/EFI/EFI/CLOVER`` to delete the existing Clover directory that was just created during installation.  
 * ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/`` to copy the necessary Clover files from the repository to the EFI.   
-* ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched`` to copy the patched ACPI tables from the "compiled" repository folder to the "patched" Clover folder on the EFI.
+* ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched`` to copy the patched ACPI tables from the repository to the EFI.
 * Remove/eject/unmount any available drives, including USB.    
 
 *Note: These steps can be ignored if the hidden EFI partition on the target disk is still mounted from the Clover installation.  
