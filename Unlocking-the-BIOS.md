@@ -1,4 +1,4 @@
-1. Make sure you are currently running the most current A07/A08/A09 Bios.  
+1. Make sure you are currently running the [A06 BIOS](https://drive.google.com/file/d/0B8wn1ASjAaBuelNtQXoyeTdMcUU/view?usp=sharing). If you are using A07/A09, pay special attention to the note regarding the TPM Security SSDT in the "BIOS Configuration" section. 
 
 2. You'll also need the following tools:  
     [AMI Flash Utility](https://dl.dropboxusercontent.com/u/13972199/XPS-9530/Bios/AFUWINx64_GAN.zip)  
