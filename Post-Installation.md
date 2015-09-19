@@ -1,6 +1,6 @@
 #### Preparation
 First, a bit of preparation before rebooting after the installation:
-##### Add the following to a USB stick:  
+##### Add The Following To A USB Stick  
 * [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download) installer.  
 * [Command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required)
 * [Driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for the USB-to-Ethernet adapter to a USB drive.
@@ -14,7 +14,7 @@ First, a bit of preparation before rebooting after the installation:
 ##### WiFi
 M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
 
-#### After rebooting from the installation:   
+#### After Rebooting From Installation   
   
 ##### Dump ACPI Tables
 * Use the installation USB to boot for the first time after installation completes.
