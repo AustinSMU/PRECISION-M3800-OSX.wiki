@@ -17,6 +17,7 @@ First, a bit of preparation before rebooting after the installation:
 * While at the Clover boot menu*, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
 * Install the command line tools and driver for the ethernet adapter.  
 * Provide internet connectivity.  
+
 *Note: You will have to use your installation USB for the first boot into OSX.  
 
 ##### Apple CoreStorage
