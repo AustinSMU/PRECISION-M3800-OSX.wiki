@@ -67,15 +67,16 @@ Select the following options when prompted:
 * ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched`` to copy the patched ACPI tables from the "compiled" repository folder to the "patched" Clover folder on the EFI.
 * Remove/eject/unmount any available drives, including USB.    
 
-*Note: These steps can be ignored if the hidden EFI partition on the target disk is still mounted from the Clover installation.
+*Note: These steps can be ignored if the hidden EFI partition on the target disk is still mounted from the Clover installation.  
+
+If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
 
 #### Graphics Troubleshooting  
 * Using KextWizard, determine if IntelHDGraphics5000.kext and IntelFramebufferAzul.kext are loaded after you boot to desktop. If both of these kexts are not loaded at boot, you do not have full graphics acceleration.
 * Toggle System Preferences -> Accessibility -> Display -> Reduce Transparency. If it does not cause a noticeable change in the menu bars, QE/CI is not enabled. 
 * Try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to the HDD/USB EFI partition. Some hardware setups have trouble with the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1.
-* Remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.   
-
-If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
+* Remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.
+* Reboot.   
 
 #### Touchscreen & Docking Station
 * [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
