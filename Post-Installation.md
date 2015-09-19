@@ -1,26 +1,31 @@
 #### Preparation
-
 First, a bit of preparation before rebooting after the installation:
+##### Add the following to a USB stick:  
+* [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download) installer.  
+* [Command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required)
+* [Driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for your USB-to-Ethernet adapter to a USB drive.
+* A git clone of my PRECISION-M3800-OSX repository*:
+** Open Terminal.  
+** ``cd ~/Documents``  
+** ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
+  
+*Note: If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to run the update shell command to initialize the external git submodules (see below). Also, M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
 
-* Copy [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download), [command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required), and the [driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for your USB-to-Ethernet adapter to a USB drive.  
-* If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to copy a clone of my repository after running the update shell command to initialize the external git submodules (see below).  
-* M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
-
-After rebooting from the installation:  
- 
+#### After rebooting from the installation:   
 * You will have to use your installation USB for the first boot into OSX.  
 * While at the Clover boot menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
 * Install the command line tools and driver for the ethernet adapter.  
 * Provide internet connectivity.  
 * Open Terminal.  
 
+##### Apple CoreStorage
 You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation:  
 * ``diskutil corestorage list``  
-
 If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Use the UUID of the logical volume (if applicable) containing your OSX installation:  
 * ``sudo diskutil corestorage revert <logicalvolumeUUID>``  
 * Reboot and continue.   
 
+#### 
 The following commands will mount the "EFI" partition of your installation USB, copy your ACPI tables (F4 Clover dump) to the DSDT/raw folder, decompile/patch/recompile them (with SSDT-rmne for null ethernet injection, and SSDT-pr for power management based on which i7-47x2 processor you have), patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
 * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
 * ``diskutil list``* (to find the name of your installation USB e.g., /dev/disk1s1)  
