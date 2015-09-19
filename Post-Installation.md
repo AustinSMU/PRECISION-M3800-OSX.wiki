@@ -21,7 +21,7 @@ M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW15
 * While at the Clover boot menu, before selecting the newly created OSX volume, press F4 to dump the ACPI tables to the "origin" folder on the EFI partition of the installation USB.  
     
 ##### Apple CoreStorage
-* Open Terminal once you reach the desktop.
+* Open Terminal once you reach the desktop. Again, without graphics acceleration this will take several minutes. 
 * ``diskutil corestorage list`` to confirm whether or not the disk was converted during installation.     
 * ``sudo diskutil corestorage revert <logicalvolumeUUID>`` to revert the logical volume containing the OSX installation back to its original format (if applicable, as indicated by any output from the previous command containing "logical group/family/volume/etc.").  
 * Reboot and continue.
