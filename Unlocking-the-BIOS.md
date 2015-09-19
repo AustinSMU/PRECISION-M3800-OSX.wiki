@@ -11,7 +11,7 @@
 
 5. Right click on the ``Compressed Section`` just below the ``DXE Dependency Section``, and select ``Extract Body``, save this as ``setup.bin`` (~474 kbytes).  
 
-6. Next open setup.bin in hex editor and search for ``01 01 00 01 01 01 01 00 00 00``.  
+6. Next open setup.bin in HexEdit and search for ``01 01 00 01 01 01 01 00 00 00``.  
 
 7. Change the last three 00 to 01 so that you now have ``01 01 00 01 01 01 01 01 01 01`` and save as ``setup_patched.bin``.  
 
