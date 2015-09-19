@@ -14,56 +14,65 @@ First, a bit of preparation before rebooting after the installation:
 #### After rebooting from the installation:   
   
 ##### Dump ACPI Tables
-* While at the Clover boot menu*, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
-* Install the command line tools and driver for the ethernet adapter.  
-* Provide internet connectivity.  
-
-*Note: You will have to use your installation USB for the first boot into OSX.  
-
+* Use your installation USB to boot for the first time after installation completes.
+* While at the Clover boot menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition.  
+    
 ##### Apple CoreStorage
-You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation:  
-* ``diskutil corestorage list``    
-* ``sudo diskutil corestorage revert <logicalvolumeUUID>`` (if applicable)  
-* Reboot and continue.   
-
-#### 
-The following commands will mount the "EFI" partition of your installation USB, copy your ACPI tables (F4 Clover dump) to the DSDT/raw folder, decompile/patch/recompile them (with SSDT-rmne for null ethernet injection, and SSDT-pr for power management based on which i7-47x2 processor you have), patch IOKit to unlock the pixel clock for full resolution of the QHD+ display, install audio kexts for the ALC668 codec, and run KextUtility to rebuild the kext cache:  
-* ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
-* ``diskutil list``* (to find the name of your installation USB e.g., /dev/disk1s1)  
-* ``diskutil mount /dev/disk1s1``*  
+* Open Terminal once you reach the desktop.
+* ``diskutil corestorage list`` to confirm whether or not your disk was converted during installation.     
+* ``sudo diskutil corestorage revert <logicalvolumeUUID>`` to revert the logical volume containing your OSX installation back to its original format (if applicable, as indicated by any output from the previous command containing "logical group/family/volume/etc.").  
+* Reboot and continue.
+   
+##### Copy Dumped ACPI Tables   
+* ``diskutil list`` to find the name of your installation USB (e.g., /dev/disk1s1).*  
+* ``diskutil mount /dev/disk1s1`` to mount the "EFI" partition of the installation USB.*  
 * ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/``  
 * ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/``  
-* ``sudo umount /dev/disk1s1``    
-* ``cd ~/PRECISION-M3800-OSX``  
-* ``./DELLM3800.sh --update``  
-* ``./DELLM3800.sh --decompile-dsdt``  
-* ``./DELLM3800.sh --patch-dsdt``  
-* ``./DELLM3800.sh --compile-dsdt``  
-* ``./DELLM3800.sh --patch-iokit``         
-* ``./DELLM3800.sh --patch-hda``      
-* ``open ./tools/Kext\ Utility.app``  
+* ``sudo umount /dev/disk1s1`` to unmount the "EFI" partition of the installation USB.  
+ 
+*Note: These steps can be ignored if your USB "EFI" partition containing your tables from the F4 Clover dump is already mounted.
 
-*Note: These steps can be ignored if your USB "EFI" partition containing your tables from the F4 Clover dump is already mounted.  
-
-Install clover with the following options:  
+##### Patch ACPI Tables & System Files     
+* Install the command line tools and driver for the ethernet adapter.  
+* Provide internet connectivity.
+* Open Terminal.
+* ``cd ~/`` to navigate to your home folder.
+* ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git`` or copy the repository from the USB you prepared if you don't have an internet connection.
+* ``cd ~/PRECISION-M3800-OSX`` to navigate to the repository directory.  
+* ``./DELLM3800.sh --update`` to update the repository files and initialize the external git submodules.  
+* ``./DELLM3800.sh --decompile-dsdt`` to decompile your ACPI tables to the "raw" folder.  
+* ``./DELLM3800.sh --patch-dsdt`` to patch your ACPI tables to the "decompiled" folder.  
+* ``./DELLM3800.sh --compile-dsdt`` to recompile your ACPI tables to the "compiled" folder, along with SSDT-rmne for null ethernet injection and SSDT-pr for power management (based on which i7-47x2 processor you have).  
+* ``./DELLM3800.sh --patch-iokit`` to unlock the pixel clock for full resolution of the QHD+ dislpay.         
+* ``./DELLM3800.sh --patch-hda`` to create a custom ALC668 audio kext and install with CodecCommander.        
+* ``open ./tools/Kext\ Utility.app`` to rebuild the kext cache and repair disk permissions.   
+  
+##### Install Clover To Hidden Target Disk "EFI" Partition
+Select the following options when prompted:  
 * Install Clover for UEFI Booting Only (Install Clover to the EFI is automatically selected)  
 * Theme: Bluemac   
 * drivers64UEFI: OSXAptioFix2   
 * Install RC scripts to target volume  
 * Preference Pane  
 
-Now, you need to mount the hidden EFI partition of your HDD (NOT the installation USB), replace the "CLOVER" folder on it with the one located in your clone of my repository, and then copy the patched tables from the DSDT/compiled folder to the EFI/EFI/CLOVER/ACPI/patched folder*:
-* ``sudo mkdir /Volumes/EFI``  
-* ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI``  
-* ``sudo rm -R /Volumes/EFI/EFI/CLOVER``  
-* ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/``  
-* ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched``  
+##### Replace Clover Files & Copy Patched ACPI Tables
+* ``sudo mkdir /Volumes/EFI`` to create a temporary mount point for the EFI.*   
+* ``sudo mount -t msdos /dev/disk0s1 /Volumes/EFI`` to mount the EFI.*  
+* ``sudo rm -R /Volumes/EFI/EFI/CLOVER`` to delete the existing Clover directory that was just installed.  
+* ``sudo cp -R ~/PRECISION-M3800-OSX/CLOVER /Volumes/EFI/EFI/`` to copy the necessary Clover files from the repository to the EFI.   
+* ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched`` to copy your patched ACPI tables from the "compiled" repository folder to the "patched" Clover folder on the EFI.
+* Remove/eject/unmount any available drives, including USB.    
 
-*Note: If you are having graphics issues, such as non-full acceleration (IntelHDGraphics5000/IntelFramebufferAzul kexts not loaded) or non-QE/CI (switching System Preferences -> Accessibility -> Display -> Reduce Transparency does not cause a noticeable visual change in your menu bars), try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. For some reason, some hardware setups do not like the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1. You will also need to remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.   
+*Note: These steps can be ignored if the hidden EFI partition on your target disk is still mounted from the Clover installation.
 
-Remove/eject/unmount any available drives, including USB.
+##### Graphics Troubleshooting  
+* Using KextWizard, determine if IntelHDGraphics5000.kext and IntelFramebufferAzul.kext are loaded after you boot to desktop. If both of these kexts are not loaded at boot, you do not have full graphics acceleration.
+* Toggle System Preferences -> Accessibility -> Display -> Reduce Transparency. If it does not cause a noticeable change in your menu bars, QE/CI is not enabled. 
+* Try using the CLOVER-ALT folder (perhaps on a USB). Make sure to remove the "-ALT" from "CLOVER-ALT" once you've copied it either to your HDD/USB EFI partition. Some hardware setups have trouble with the 0x0a260006 ig-platform-id, and this alternate folder reverts back to 0x0a2e0008 with a modified framebuffer patch that was used in 10.10.0-10.10.1.
+* Remove any of the FakePCIID kexts in System/Library/Extensions, and run KextUtility to the rebuild the kext cache.   
 
 If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
 
-Install [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
-Install [DisplayLink](http://www.displaylink.com/support/mac_downloads.php) if you have the USB 3.0 Docking Station.  
+##### Touchscreen & Docking Station
+* [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
+* [DisplayLink](http://www.displaylink.com/support/mac_downloads.php) if you have the USB 3.0 Docking Station.  
