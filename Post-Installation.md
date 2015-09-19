@@ -3,7 +3,7 @@ First, a bit of preparation before rebooting after the installation:
 
 ##### Add The Following To A USB Stick  
 * [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download) installer.  
-* [Command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required)
+* [Command line tools](https://drive.google.com/file/d/0B8wn1ASjAaBuem80dEdkSG5nZTg/view?usp=sharing) for OSX 10.10.
 * [Driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for the USB-to-Ethernet adapter to a USB drive.
 * A git clone of the PRECISION-M3800-OSX repository*:  
     * Open Terminal.    
@@ -76,5 +76,5 @@ If you followed these instructions exactly, and I do mean **exactly**, you will 
 * Reboot.
    
 #### Touchscreen & Docking Station
-* [UPDD](http://touch-base.com/download.asp) for exceptional touchscreen support, as well as slight power management benefits.  
+* [UPDD](https://drive.google.com/file/d/0B8wn1ASjAaBuUkVGOVE2MDdUNEk/view?usp=sharing) for exceptional touchscreen support, as well as slight power management benefits.  
 * [DisplayLink](http://www.displaylink.com/support/mac_downloads.php) if you have the USB 3.0 Docking Station.  
