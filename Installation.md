@@ -2,7 +2,7 @@
     
     1. Format an 8GB USB 2.0 stick with an MBR partition map.
     2. Create a 200MB FAT32 partition labeled "EFI".
-    3. Using the remaining space as an hfs+ partition labeled "install_osx". 
+    3. Using the remaining space, create an hfs+ partition labeled "install_osx". 
     4. Install Clover for UEFI Booting to the EFI partition, selecting the OSXAptioFix2 driver and Bluemac theme when prompted. 
     5. Add the HFSPlus driver from the CLOVER/tools/drivers64UEFI folder of the repository to the same folder on the EFI partition of the installation USB. 
     6. Add RehabMan's branches of [FakeSMC](https://bitbucket.org/RehabMan/os-x-fakesmc-kozlek/downloads/RehabMan-FakeSMC-2015-0317.zip) and [VoodooPS2](https://bitbucket.org/RehabMan/os-x-voodoo-ps2-controller/downloads/RehabMan-Voodoo-2015-0223.zip) to the CLOVER/kexts/Other folder - these are the only kexts needed during installation. 
