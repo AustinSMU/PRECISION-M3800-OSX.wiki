@@ -5,8 +5,7 @@ First, a bit of preparation before rebooting after the installation:
 * [Command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required)
 * [Driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for the USB-to-Ethernet adapter to a USB drive.
 * A git clone of the PRECISION-M3800-OSX repository*:  
-    * Open Terminal.  
-    * ``cd ~/``  
+    * Open Terminal.    
     * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
   
 *Note: If you don't have the ability to provide an internet connection via ethernet, or by tethering a mobile device via USB, you will additionally need to run the update shell command to initialize the external git submodules (see below). 
@@ -29,11 +28,9 @@ M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW15
 ##### Copy Dumped ACPI Tables
 * Install the command line tools and driver for the ethernet adapter.  
 * Provide internet connectivity.
-* Open Terminal.   
 * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git`` or copy the repository from the USB you prepared if you don't have an internet connection.
 * ``diskutil list`` to find the name of the installation USB (e.g., /dev/disk1s1).*  
 * ``diskutil mount /dev/disk1s1`` to mount the EFI partition of the installation USB.*
-* ``cd ~/`` to navigate to the home folder where the git clone was created.  
 * ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/DSDT.aml ~/PRECISION-M3800-OSX/DSDT/raw/`` to copy the DSDT.  
 * ``sudo cp /Volumes/EFI/EFI/CLOVER/ACPI/origin/SSDT* ~/PRECISION-M3800-OSX/DSDT/raw/`` to copy SSDT 0-15.  
 * ``sudo umount /dev/disk1s1`` to unmount the EFI partition of the installation USB.  
@@ -41,7 +38,6 @@ M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW15
 *Note: These steps can be ignored if the EFI partition on the installation USB containing the tables from the F4 Clover dump is already mounted.
 
 ##### Patch ACPI Tables & System Files     
-* Open Terminal.
 * ``cd ~/PRECISION-M3800-OSX`` to navigate to the repository directory.  
 * ``./DELLM3800.sh --update`` to update the repository files and initialize the external git submodules.  
 * ``./DELLM3800.sh --decompile-dsdt`` to decompile the ACPI tables to the "raw" folder.  
@@ -67,7 +63,7 @@ Select the following options when prompted:
 * ``sudo cp -R ~/PRECISION-M3800-OSX/DSDT/compiled/ /Volumes/EFI/EFI/CLOVER/ACPI/patched`` to copy the patched ACPI tables from the repository to the EFI.
 * Remove/eject/unmount any available drives, including USB.    
 
-*Note: These steps can be ignored if the hidden EFI partition on the target disk is still mounted from the Clover installation.  
+*Note: These steps can be ignored if the EFI partition on the target disk is still mounted from the Clover installation.  
 
 If you followed these instructions exactly, and I do mean **exactly**, you will reboot into a fully graphics-accelerated desktop with sound (after sleep-wake, reboot cycle), brightness control, WiFi, USB 3.0, HDMI, DisplayPort and WebCam support. For now, the only hardware that is non-functional in OSX is the media card reader. The only other unresolved issue is that once the webcam is activated, the light remains on until reboot or shutdown and there are some hot-plugging issues with HDMI/DisplayPort. 
 
