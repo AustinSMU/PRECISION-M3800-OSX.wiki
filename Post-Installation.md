@@ -18,6 +18,7 @@ First, a bit of preparation before rebooting after the installation:
 * Install the command line tools and driver for the ethernet adapter.  
 * Provide internet connectivity.  
 *Note: You will have to use your installation USB for the first boot into OSX.  
+
 ##### Apple CoreStorage
 You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation:  
 * ``diskutil corestorage list``    
