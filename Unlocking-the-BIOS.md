@@ -1,6 +1,6 @@
 1. Make sure you are currently running the most current A07/A08/A09 Bios.  
 
-2. You'll also need the following tools:
+2. You'll also need the following tools:  
     [AMI Flash Utility](https://dl.dropboxusercontent.com/u/13972199/XPS-9530/Bios/AFUWINx64_GAN.zip)  
     [UEFITool](https://github.com/LongSoft/UEFITool/releases/download/0.21.0/UEFITool_0.21.0.1_win.zip)  
     [HexEdit](https://www.box.com/s/6afe2f5253e1a0d2f943)  
