@@ -12,17 +12,16 @@ First, a bit of preparation before rebooting after the installation:
 *Note: If you don't have the ability to provide an internet connection via ethernet, or by tethering your mobile device via USB, you will additionally need to run the update shell command to initialize the external git submodules (see below). Also, M3800's with an Intel Wireless-AC 7260 will need to be replaced with a Dell DW1560 (Broadcom 94352Z) if you want to utilize an internal wireless adapter. To my knowledge, this is the only m.2/ngff wireless card that is supported in OSX.  
 
 #### After rebooting from the installation:   
-* You will have to use your installation USB for the first boot into OSX.  
-* While at the Clover boot menu, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
+  
+##### Dump ACPI Tables
+* While at the Clover boot menu*, before selecting your newly created OSX volume, press F4 to dump your ACPI tables to the EFI/CLOVER/ACPI/origin folder on the "EFI" partition of the USB.  
 * Install the command line tools and driver for the ethernet adapter.  
 * Provide internet connectivity.  
-* Open Terminal.  
-
+*Note: You will have to use your installation USB for the first boot into OSX.    
 ##### Apple CoreStorage
 You first need to confirm whether or not your disk was converted to Apple CoreStorage during installation:  
-* ``diskutil corestorage list``  
-If you receive any output indicating logical volume group, family, etc. - you must revert the disk back to its original format. Use the UUID of the logical volume (if applicable) containing your OSX installation:  
-* ``sudo diskutil corestorage revert <logicalvolumeUUID>``  
+* ``diskutil corestorage list``    
+* ``sudo diskutil corestorage revert <logicalvolumeUUID>`` (if applicable)  
 * Reboot and continue.   
 
 #### 
