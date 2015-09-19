@@ -6,7 +6,7 @@ First, a bit of preparation before rebooting after the installation:
 * [Driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for the USB-to-Ethernet adapter to a USB drive.
 * A git clone of my PRECISION-M3800-OSX repository*:  
     * Open Terminal.  
-    * ``cd ~/Documents``  
+    * ``cd ~/``  
     * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
   
 *Note: If you don't have the ability to provide an internet connection via ethernet, or by tethering a mobile device via USB, you will additionally need to run the update shell command to initialize the external git submodules (see below). 
