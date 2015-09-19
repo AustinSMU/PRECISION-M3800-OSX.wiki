@@ -4,7 +4,7 @@ First, a bit of preparation before rebooting after the installation:
 * [Clover](http://sourceforge.net/projects/cloverefiboot/files/latest/download) installer.  
 * [Command line tools](https://developer.apple.com/downloads/index.action?=command%20line%20tools#) for OSX 10.10 (Apple ID login required)
 * [Driver](http://www.drivers-download.com/Drv/SMSC/LAN7500/MACOSX.zip) for the USB-to-Ethernet adapter to a USB drive.
-* A git clone of my PRECISION-M3800-OSX repository*:  
+* A git clone of the PRECISION-M3800-OSX repository*:  
     * Open Terminal.  
     * ``cd ~/``  
     * ``git clone https://www.github.com/AustinSMU/PRECISION-M3800-OSX.git``  
